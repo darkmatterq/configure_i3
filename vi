@@ -1,0 +1,100 @@
+
+" =====================
+" LEADER KEY & CLIPBOARD
+" =====================
+let mapleader = " "
+set clipboard=unnamedplus
+
+" =====================
+" LOOK & EYE CARE (Tối ưu cho 12h làm việc)
+" =====================
+if exists('+termguicolors')
+  let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+  let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+  set termguicolors
+endif
+
+syntax on
+set number
+set relativenumber
+set cursorline
+set showcmd
+set wildmenu
+set scrolloff=10           " Tăng lên 10 để con trỏ luôn ở giữa, mắt đỡ phải ngước lên xuống
+set signcolumn=yes
+
+" =====================
+" INDENT & PERFORMANCE
+" =====================
+filetype plugin indent on
+set expandtab
+set tabstop=4
+set shiftwidth=4
+set autoindent
+set encoding=utf-8
+set nobackup
+set nowritebackup
+set updatetime=300
+set timeoutlen=500
+set mouse=a
+set splitbelow
+set splitright
+
+" =====================
+" PLUGINS
+" =====================
+call plug#begin('~/.vim/plugged')
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-commentary'
+Plug 'vim-scripts/ReplaceWithRegister'
+Plug 'sainnhe/everforest'
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+Plug 'itchyny/lightline.vim'
+" Bổ sung cho DevOps
+Plug 'tpope/vim-fugitive'    " Quản lý Git cực mạnh (:G blame, :G status)
+Plug 'airblade/vim-gitgutter' " Hiển thị các dòng thay đổi (add/modify) ngay cột lề
+call plug#end()
+
+" =====================
+" THEME EVERFOREST SOFT (Chống mỏi mắt)
+" =====================
+set background=dark
+
+" Chuyển sang 'soft' để giảm độ tương phản, bảo vệ võng mạc
+let g:everforest_background = 'soft' 
+let g:everforest_enable_italic = 1
+let g:everforest_better_performance = 1
+
+" TẮT trong suốt để tập trung vào code, giảm nhiễu thị giác
+let g:everforest_transparent_background = 0 
+
+" Tối ưu font cho hiển thị sắc nét (Dành cho JetBrainsMono)
+let g:everforest_diagnostic_text_highlight = 1
+let g:everforest_diagnostic_line_highlight = 1
+
+colorscheme everforest
+
+" --- Tinh chỉnh màu nhẹ nhàng (Không quá rực rỡ để đỡ chói) ---
+highlight CursorLine guibg=#323d43 " Làm cursorline tối hơn một chút cho dịu
+highlight LineNr guifg=#859289     " Làm số dòng mờ đi, tập trung vào code chính
+
+" =====================
+" STATUSLINE & FZF
+" =====================
+let g:lightline = { 'colorscheme': 'everforest' }
+set rtp+=~/.fzf
+nnoremap <C-p> :Files<CR>
+nnoremap <C-f> :GFiles<CR>
+nnoremap <C-b> :Buffers<CR>
+
+" =====================
+" SHORTCUTS (DevOps & Utility)
+" =====================
+nnoremap <Leader>w :w<CR>
+nnoremap <Leader>q :q<CR>
+nnoremap <Leader>x :x<CR>
+
+" Phím tắt nhanh cho Git (DevOps hay dùng)
+nnoremap <leader>gs :G<CR>
+nnoremap <leader>gb :Gblame<CR>
